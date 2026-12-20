@@ -1,6 +1,3 @@
-
-Unit-3-CSS-Fundamentals-and-Layouts
-CSS Fundamentals and Layouts
 This repository contains hands-on projects developed as part of Unit 3 – CSS Fundamentals and Layouts in my Web Development course.
 
 The projects focus on learning how to style webpages, create structured layouts, and improve the overall appearance of websites using CSS.
