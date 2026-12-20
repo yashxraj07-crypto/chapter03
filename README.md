@@ -1,4 +1,4 @@
-# chapter03
+
 Unit-3-CSS-Fundamentals-and-Layouts
 CSS Fundamentals and Layouts
 This repository contains hands-on projects developed as part of Unit 3 – CSS Fundamentals and Layouts in my Web Development course.
