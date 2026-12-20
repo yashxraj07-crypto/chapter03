@@ -1,0 +1,414 @@
+/* 1. Theme Colors & Variables */
+:root {
+    --bg: #fff5e8;
+    --surface: #f2dfc8;
+    --card-bg: #ffffff;
+    --dark: #4b2e20;
+    --primary: #805536;
+    --accent: #a66b3f;
+    --gold: #e6b77a;
+    --gold-light: #f5c98a;
+    --text: #442c1e;
+    --text-muted: #6e4e3a;
+    --border: #d4b89c;
+    --radius: 14px;
+    --shadow-sm: 0 6px 20px rgba(75, 46, 32, 0.08);
+    --shadow-lg: 0 16px 36px rgba(75, 46, 32, 0.16);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Ubuntu Mono', monospace;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+header {
+    background: linear-gradient(135deg, #3f261a 0%, #5c3927 100%);
+    color: #fff;
+    text-align: center;
+    padding: 26px 20px;
+}
+
+header h1 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    letter-spacing: 2px;
+}
+
+header span {
+    color: var(--gold);
+}
+
+
+nav {
+    background-color: var(--primary);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 38px;
+    list-style: none;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    position: relative;
+    transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--gold-light);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--ease);
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--gold-light);
+    outline: none;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+
+.home {
+    min-height: 460px;
+    background-image:
+        linear-gradient(rgba(30, 18, 12, 0.58), rgba(30, 18, 12, 0.7)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 60px 20px;
+}
+
+.home-content {
+    max-width: 680px;
+    padding: 32px 24px;
+    background-color: rgba(40, 24, 16, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.home h2 {
+    font-size: clamp(2rem, 4.5vw, 2.85rem);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.home p {
+    font-size: 1.12rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #f5ebe0;
+}
+
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #fff;
+    padding: 13px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 16px rgba(75, 46, 32, 0.25);
+    transition: background-color 0.25s var(--ease), transform 0.2s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.btn:hover {
+    background-color: var(--dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(75, 46, 32, 0.3);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+
+.about {
+    text-align: center;
+    padding: 72px 24px;
+}
+
+.about h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.about h2::after,
+.menu h2::after,
+.contact h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    background-color: var(--accent);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.about p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+}
+
+
+.menu {
+    padding: 72px 24px;
+    text-align: center;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.menu h2 {
+    font-size: clamp(1.85rem, 3.5vw, 2.3rem);
+    margin-bottom: 42px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.food-card {
+    background-color: var(--card-bg);
+    padding-bottom: 22px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(212, 184, 156, 0.5);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lg);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s var(--ease);
+}
+
+.food-card:hover img {
+    transform: scale(1.06);
+}
+
+.food-card h3 {
+    margin: 18px 16px 8px;
+    font-size: 1.35rem;
+    color: var(--dark);
+}
+
+.food-card p {
+    margin: 0 18px 14px;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    flex: 1;
+}
+
+.food-card h4 {
+    color: #9a5b32;
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+
+.contact {
+    text-align: center;
+    padding: 72px 24px;
+}
+
+.contact h2 {
+    margin-bottom: 14px;
+    font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+}
+
+.contact p {
+    margin-bottom: 26px;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+}
+
+
+.contact-form {
+    width: min(92%, 580px);
+    margin: 52px auto;
+    padding: 36px 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    flex: 1;
+}
+
+.contact-form h2 {
+    text-align: center;
+    font-size: 1.9rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.contact-form p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 16px 0 6px;
+    color: var(--dark);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #fffdf9;
+    color: var(--text);
+    border: 1.5px solid #b58a67;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    background-color: #fff;
+    border-color: var(--dark);
+    box-shadow: 0 0 0 3px rgba(166, 107, 63, 0.22);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 30px;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(75, 46, 32, 0.2);
+    transition: background-color 0.25s var(--ease), transform 0.15s ease;
+}
+
+.contact-form button:hover {
+    background-color: var(--dark);
+    transform: translateY(-1px);
+}
+
+.contact-form button:active {
+    transform: scale(0.98);
+}
+
+
+footer {
+    background-color: var(--dark);
+    color: #f3e8dc;
+    text-align: center;
+    padding: 24px 20px;
+    line-height: 1.8;
+    margin-top: auto;
+    font-size: 0.96rem;
+}
+
+
+@media (max-width: 768px) {
+    nav ul {
+        gap: 10px 18px;
+    }
+
+    nav a {
+        font-size: 1rem;
+    }
+
+    .home {
+        min-height: 380px;
+        padding: 40px 16px;
+    }
+
+    .contact-form {
+        padding: 26px 20px;
+        margin: 32px auto;
+    }
+}
